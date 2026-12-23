@@ -34,7 +34,7 @@ def normalize(text):
 @st.cache_data
 def load_quran():
     quran = {}
-    with open("quran-simple-clean.txt", encoding="utf-8") as f:
+    with open("quran", encoding="utf-8") as f:
         for line in f:
             parts = line.strip().split("|")
             if len(parts) != 3:
