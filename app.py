@@ -79,7 +79,7 @@ if audio:
     if data.ndim > 1:
         data = data.mean(axis=1)
 
-    with st.spinner("Ustad sun raha hai..."):
+    with st.spinner("I am listening.."):
         result = load_model()({"raw": data, "sampling_rate": rate})
 
     heard = normalize(result["text"])
