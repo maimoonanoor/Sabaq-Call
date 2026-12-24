@@ -34,7 +34,8 @@ def normalize(text):
 
 @st.cache_data
 def load_quran():
-    quran = {} url ="https://raw.githubusercontent.com/rizaumami/quran-epub/d96dab765d712634ba17d1550cd5d1dc15c25b36/src/quran/quran-simple-clean.txt"
+    url= "https://raw.githubusercontent.com/rizaumami/quran-epub/d96dab765d712634ba17d1550cd5d1dc15c25b36/src/quran/quran-simple-clean.txt"
+quran = {}
     with io.TextIOWrapper(urllib.request.urlopen(url), encoding="utf-8") as f:
     with io.TextIOWrapper(urllib.request.urlopen(url), encoding="utf-8") as f:
         for line in f:
