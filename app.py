@@ -30,24 +30,23 @@ def normalize(text):
     text = re.sub(r"[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]", "", text)
     text = re.sub("[أإآٱ]", "ا", text)
     return text.replace("ى", "ي").split()
-
-
 @st.cache_data
 def load_quran():
-    url= "https://raw.githubusercontent.com/rizaumami/quran-epub/d96dab765d712634ba17d1550cd5d1dc15c25b36/src/quran/quran-simple-clean.txt"
-quran = {}
-    with io.TextIOWrapper(urllib.request.urlopen(url), encoding="utf-8") as f:
+    import urllib.request
+
+    url = "https://raw.githubusercontent.com/rizaumami/quran-epub/d96dab765d712634ba17d1550cd5d1dc15c25b36/src/quran/quran-simple-clean.txt"
+    quran = {}
     with io.TextIOWrapper(urllib.request.urlopen(url), encoding="utf-8") as f:
         for line in f:
             parts = line.strip().split("|")
             if len(parts) != 3:
                 continue
             sura, aya, text = int(parts[0]), int(parts[1]), parts[2]
-            # Tanzil pehli ayat ke saath bismillah jorta hai (Surah 1 aur 9 ke siwa)
             if aya == 1 and sura not in (1, 9):
                 text = " ".join(text.split()[4:])
             quran.setdefault(sura, {})[aya] = text
     return quran
+
 
 
 def first_mistake(expected, heard):
